@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="BrandExport: transforme um único SVG em arquivos de identidade visual em SVG, JPEG e PNG em todas as cores da sua paleta, com pastas organizadas automaticamente.">
+  <title>BrandExport — Mais tempo para criar.</title>
+  <style>
+    :root {
+      --bg: #0c0b10;
+      --panel: #15131c;
+      --text: #f7f5ff;
+      --muted: #aaa7b9;
+      --purple: #9f75ff;
+      --lime: #d5ff78;
+      --line: #ffffff19;
+      --radius: 22px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, Segoe UI, Arial, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 4px
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto
+    }
+
+    .top {
+      border-bottom: 1px solid var(--line);
+      background: #0c0b10db;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px)
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      font-size: 24px
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--purple);
+      display: grid;
+      place-items: center;
+      color: #100b20;
+      font-size: 20px;
+      font-weight: 900
+    }
+
+    .logo em {
+      font-style: normal;
+      color: var(--purple)
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .navlinks a:hover {
+      color: white
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border: none;
+      border-radius: 9px;
+      color: #141217;
+      background: var(--lime);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+      box-shadow: 0 6px 32px #b3ef3320
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #e4ffa8
+    }
+
+    .btn-small {
+      padding: 9px 17px;
+      font-size: 14px
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 90px;
+      background: radial-gradient(ellipse at 75% 30%, #8b42ed26, transparent 52%), radial-gradient(ellipse at 10% 0%, #35205445, transparent 48%)
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(#ffffff04 1px, transparent 1px), linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(black, transparent)
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.03fr;
+      gap: 56px;
+      align-items: center
+    }
+
+    .tag {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--purple);
+      border: 1px solid #9f75ff40;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: #9f75ff10
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--purple);
+      border-radius: 50%
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(47px, 5.8vw, 79px);
+      letter-spacing: -.075em;
+      line-height: 1.02;
+      margin: 22px 0 24px
+    }
+
+    h1 span,
+    h2 span {
+      color: var(--purple)
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 530px;
+      margin-bottom: 24px
+    }
+
+    .hero strong {
+      color: white
+    }
+
+    .micro {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    .price-inline {
+      line-height: 1.2
+    }
+
+    .price-inline del {
+      display: block;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .price-inline b {
+      font-size: 22px;
+      color: var(--lime)
+    }
+
+    .window {
+      border: 1px solid #574773;
+      border-radius: 18px;
+      box-shadow: 0 32px 70px #0009;
+      overflow: hidden;
+      background: #15131c;
+      transform: rotate(-1.5deg);
+      position: relative
+    }
+
+    .windowbar {
+      height: 51px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: #1d1927;
+      color: #c9bedf;
+      font-size: 13px
+    }
+
+    .lights {
+      display: flex;
+      gap: 6px
+    }
+
+    .lights span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6c607f
+    }
+
+    .lights span:first-child {
+      background: #bd8bff
+    }
+
+    .window-content {
+      padding: 20px
+    }
+
+    .preview-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px
+    }
+
+    .source {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #211c2b;
+      border: 1px dashed #67518d;
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    .source-logo {
+      width: 61px;
+      height: 61px;
+      background: #a781ff;
+      color: #1f1237;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.1em
+    }
+
+    .source small {
+      color: var(--muted);
+      display: block
+    }
+
+    .palette {
+      margin: 17px 0;
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .swatch {
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      border: 1px solid #ffffff20
+    }
+
+    .palette-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 8px
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px
+    }
+
+    .output {
+      border-radius: 9px;
+      overflow: hidden;
+      background: #2a2437;
+      border: 1px solid #ffffff18
+    }
+
+    .output-art {
+      height: 75px;
+      display: grid;
+      place-items: center;
+      font-size: 39px;
+      font-weight: 900;
+      letter-spacing: -.12em;
+      line-height: 1
+    }
+
+    .output small {
+      display: block;
+      text-align: center;
+      padding: 5px;
+      font-size: 10px;
+      color: #d6cced
+    }
+
+    .window-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 8px;
+      color: #b8a4dd;
+      font-size: 12px
+    }
+
+    .success {
+      background: #d5ff7818;
+      color: var(--lime);
+      border-radius: 30px;
+      padding: 4px 9px
+    }
+
+    .caption {
+      text-align: center;
+      color: #9183ab;
+      font-size: 12px;
+      margin-top: 18px
+    }
+
+    .strip {
+      border-block: 1px solid var(--line);
+      background: #111016
+    }
+
+    .strip-content {
+      display: flex;
+      justify-content: space-around;
+      gap: 25px;
+      padding: 22px 0;
+      flex-wrap: wrap;
+      color: #c9c5d5;
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .strip-content span:before {
+      content: '✦';
+      color: var(--purple);
+      margin-right: 10px
+    }
+
+    .section {
+      padding: 94px 0
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 42px
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin: 0 auto 44px
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 14px
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -.06em;
+      margin-bottom: 18px
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 670px
+    }
+
+    .center .lead {
+      margin: auto
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px
+    }
+
+    .pain-box,
+    .solution-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      background: #15131b
+    }
+
+    .solution-box {
+      background: linear-gradient(135deg, #291d42, #161321);
+      border-color: #9f75ff4d
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .solution-box .label {
+      color: #c6adff
+    }
+
+    .compare-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 18px
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .compare-list li i {
+      font-style: normal;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      flex: none;
+      border-radius: 50%;
+      background: #ffffff09;
+      color: #aaa5b6
+    }
+
+    .solution-box .compare-list li i {
+      background: #d5ff7817;
+      color: var(--lime)
+    }
+
+    .section-action {
+      margin-top: 32px;
+      text-align: center
+    }
+
+    .alt {
+      background: #111016;
+      border-block: 1px solid var(--line)
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: #191621;
+      border-radius: var(--radius)
+    }
+
+    .step-art {
+      height: 115px;
+      background: #0e0c16;
+      border: 1px solid #ffffff10;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 23px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .file {
+      border: 1px solid #9f75ff80;
+      border-radius: 10px;
+      background: #251940;
+      padding: 14px 20px;
+      color: #c5a9ff;
+      text-align: center;
+      font-weight: 800;
+      transform: rotate(-5deg)
+    }
+
+    .file small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500
+    }
+
+    .step-palette {
+      display: flex;
+      gap: 7px;
+      transform: rotate(-7deg)
+    }
+
+    .step-palette b {
+      width: 36px;
+      height: 54px;
+      border-radius: 5px;
+      border: 1px solid #ffffff30
+    }
+
+    .mini-files {
+      display: flex;
+      gap: 6px
+    }
+
+    .mini-files b {
+      height: 46px;
+      width: 40px;
+      background: #b9a0ff;
+      color: #24163c;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 13px
+    }
+
+    .mini-files b:nth-child(2) {
+      background: #d5ff78
+    }
+
+    .mini-files b:nth-child(3) {
+      background: #eee8ff
+    }
+
+    .card h3 {
+      font-size: 22px;
+      letter-spacing: -.03em;
+      margin-bottom: 8px
+    }
+
+    .card p {
+      color: var(--muted)
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 60px;
+      align-items: center
+    }
+
+    .benefits {
+      display: grid;
+      gap: 10px
+    }
+
+    .benefit {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start
+    }
+
+    .benefit:first-child {
+      padding-top: 0
+    }
+
+    .benefit:last-child {
+      border: none
+    }
+
+    .benefit b {
+      display: block;
+      font-size: 18px
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .icon {
+      border-radius: 10px;
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      background: #9f75ff18;
+      color: #c7b1ff;
+      flex: none;
+      font-size: 19px
+    }
+
+    .big-visual {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      border: 1px solid #9f75ff38;
+      background: radial-gradient(ellipse at 45% 45%, #5a349c55, #151019 72%);
+      padding: 30px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .big-visual:before,
+    .big-visual:after {
+      content: "";
+      position: absolute;
+      border: 1px solid #b49aff29;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%
+    }
+
+    .big-visual:after {
+      width: 470px;
+      height: 470px
+    }
+
+    .visual-copy {
+      text-align: center;
+      position: relative;
+      z-index: 1
+    }
+
+    .visual-copy strong {
+      display: block;
+      font-size: clamp(58px, 8vw, 112px);
+      line-height: .95;
+      color: var(--lime);
+      letter-spacing: -.09em
+    }
+
+    .visual-copy span {
+      font-weight: 700;
+      color: #e0d2ff;
+      font-size: 21px;
+      margin-top: 16px;
+      display: block
+    }
+
+    .offer {
+      background: radial-gradient(ellipse at 50% 50%, #38245c80, transparent 70%), #100d18;
+      text-align: center;
+      border-block: 1px solid #9f75ff26
+    }
+
+    .offer-card {
+      max-width: 640px;
+      margin: 38px auto 0;
+      border: 1px solid #b38bff72;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #241a39, #15111f);
+      padding: 42px;
+      box-shadow: 0 24px 90px #0006;
+      position: relative
+    }
+
+    .offer-pill {
+      display: inline-block;
+      background: var(--purple);
+      color: #160d2a;
+      font-weight: 900;
+      font-size: 12px;
+      border-radius: 20px;
+      padding: 6px 14px;
+      text-transform: uppercase;
+      letter-spacing: .1em
+    }
+
+    .old {
+      font-size: 20px;
+      margin: 18px 0 1px;
+      color: #aaa0bb;
+      text-decoration: line-through
+    }
+
+    .price {
+      color: var(--lime);
+      font-weight: 900;
+      font-size: clamp(60px, 9vw, 94px);
+      letter-spacing: -.085em;
+      line-height: 1.05
+    }
+
+    .price sup {
+      font-size: 30px;
+      letter-spacing: -.05em
+    }
+
+    .payment {
+      color: #d5cbe8;
+      margin: 8px 0 24px
+    }
+
+    .inclusions {
+      display: grid;
+      text-align: left;
+      gap: 12px;
+      max-width: 390px;
+      margin: 0 auto 27px;
+      padding: 0;
+      list-style: none
+    }
+
+    .inclusions li:before {
+      content: '✓';
+      color: var(--lime);
+      font-weight: 900;
+      margin-right: 12px
+    }
+
+    .offer-card .btn {
+      width: 100%;
+      padding: 18px;
+      font-size: 18px
+    }
+
+    .offer-card .micro {
+      color: #c0b2d4
+    }
+
+    .faq {
+      max-width: 790px;
+      margin: auto
+    }
+
+    .faq details {
+      border-bottom: 1px solid var(--line);
+      padding: 19px 0
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none
+    }
+
+    .faq summary:after {
+      content: '+';
+      color: var(--purple);
+      font-size: 24px;
+      line-height: 1
+    }
+
+    .faq details[open] summary:after {
+      content: '−'
+    }
+
+    .faq details p {
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0
+    }
+
+    .footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .footer .logo {
+      color: var(--text)
+    }
+
+    .checkout-note {
+      background: #241739;
+      border: 1px solid #9f75ff55;
+      border-radius: 12px;
+      color: #e2d4ff;
+      padding: 16px;
+      margin-top: 15px;
+      font-size: 14px;
+      display: none
+    }
+
+    .checkout-note.show {
+      display: block
+    }
+
+    .mobile-cta {
+      display: none
+    }
+
+    @media(max-width:850px) {
+
+      .hero-grid,
+      .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 38px
+      }
+
+      .hero {
+        padding: 60px 0
+      }
+
+      .hero-grid>div:first-child {
+        max-width: 650px
+      }
+
+      .window {
+        max-width: 570px;
+        margin: auto;
+        transform: none
+      }
+
+      .section {
+        padding: 65px 0
+      }
+
+      .navlinks {
+        display: none
+      }
+
+      .steps {
+        grid-template-columns: 1fr
+      }
+
+      .step-art {
+        height: 100px
+      }
+
+      .big-visual {
+        min-height: 270px
+      }
+
+      .pain-grid {
+        grid-template-columns: 1fr
+      }
+
+      .card {
+        padding: 24px
+      }
+    }
+
+    @media(max-width:480px) {
+      .container {
+        width: calc(100% - 32px)
+      }
+
+      nav {
+        height: 64px
+      }
+
+      .logo {
+        font-size: 20px
+      }
+
+      .logo-icon {
+        width: 28px;
+        height: 28px
+      }
+
+      .btn-small {
+        font-size: 12px;
+        padding: 9px 11px
+      }
+
+      .hero h1 {
+        font-size: 49px
+      }
+
+      .hero p {
+        font-size: 17px
+      }
+
+      .hero-ctas .btn {
+        width: 100%
+      }
+
+      .price-inline {
+        display: flex;
+        align-items: center;
+        gap: 9px
+      }
+
+      .window-content {
+        padding: 12px
+      }
+
+      .output-art {
+        height: 62px
+      }
+
+      .pain-box,
+      .solution-box,
+      .offer-card {
+        padding: 24px
+      }
+
+      .section-head {
+        margin-bottom: 27px
+      }
+
+      .footer .container {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .strip-content {
+        justify-content: flex-start;
+        gap: 10px 25px
+      }
+
+      .offer-card .btn {
+        font-size: 16px
+      }
+
+      .mobile-cta {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 10px 16px;
+        background: #0c0b10ee;
+        z-index: 12;
+        border-top: 1px solid var(--line);
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px
+      }
+
+      .mobile-cta .btn {
+        padding: 10px 16px;
+        font-size: 13px
+      }
+
+      .mobile-cta b {
+        color: var(--lime)
+      }
+
+      body {
+        padding-bottom: 65px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+
+    .folder-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+      flex-wrap: wrap
+    }
+
+    .folder-row span {
+      flex: 1;
+      min-width: 85px;
+      background: #2c233d;
+      border: 1px solid #9f75ff42;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #e0d2ff;
+      font-weight: 700;
+      text-align: center
+    }
+
+    .mini-files b {
+      width: 55px
+    }
+
+    .hero p {
+      font-size: 18px
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <nav class="container"><a class="logo" href="#inicio" aria-label="BrandExport início"><span
+          class="logo-icon">✳</span>brand<em>Export.</em></a>
+      <div class="navlinks"><a href="#produto">O produto</a><a href="#como-funciona">Como funciona</a><a
+          href="#duvidas">Dúvidas</a></div><a class="btn btn-small" href="#oferta">Garantir acesso</a>
+    </nav>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="tag"><span class="dot"></span> Feito para quem cria marcas</div>
+          <h1>Economize horas.<br><span>Crie mais.</span></h1>
+          <p>Transforme um único SVG em arquivos de identidade visual em <strong>SVG, JPEG e PNG, em todas as cores e
+              variações da sua paleta, já organizados em pastas por formato.</strong> Economize horas de trabalho manual
+            e volte a focar no que realmente importa: criar marcas.</p>
+          <div class="hero-ctas"><a class="btn" href="#oferta">Quero meu BrandExport</a>
+            <div class="price-inline"><del>R$ 79,00</del><b>R$ 19,90</b></div>
+          </div>
+          <div class="micro">Pagamento único · Acesso vitalício</div>
+        </div>
+        <div>
+          <div class="window">
+            <div class="windowbar">
+              <div class="lights"><span></span><span></span><span></span></div><span>brandExport / nova
+                exportação</span><span>✳</span>
+            </div>
+            <div class="window-content">
+              <div class="preview-title">Seu arquivo de origem</div>
+              <div class="source">
+                <div class="source-logo">✳</div>
+                <div><b>marca.svg</b><small>1 arquivo de identidade visual</small></div>
+              </div>
+              <div class="palette"><span class="swatch" style="background:#a781ff"></span><span class="swatch"
+                  style="background:#d5ff78"></span><span class="swatch" style="background:#f0e9ff"></span><span
+                  class="swatch" style="background:#20182d"></span><span class="palette-label">Sua paleta de
+                  cores</span></div>
+              <div class="preview-title">Resultado da exportação</div>
+              <div class="output-grid">
+                <div class="output">
+                  <div class="output-art" style="background:#a781ff;color:#20182d">✳</div><small>Cor 01 · SVG</small>
+                </div>
+                <div class="output">
+                  <div class="output-art" style="background:#d5ff78;color:#20182d">✳</div><small>Cor 02 · SVG</small>
+                </div>
+                <div class="output">
+                  <div class="output-art" style="background:#f0e9ff;color:#20182d">✳</div><small>Cor 03 · SVG</small>
+                </div>
+                <div class="output">
+                  <div class="output-art" style="background:#20182d;color:#a781ff">✳</div><small>Cor 01 · JPEG</small>
+                </div>
+                <div class="output">
+                  <div class="output-art" style="background:#20182d;color:#d5ff78">✳</div><small>Cor 02 · PNG</small>
+                </div>
+                <div class="output">
+                  <div class="output-art" style="background:#20182d;color:#f0e9ff">✳</div><small>Cor 03 · PNG</small>
+                </div>
+              </div>
+              <div class="folder-row"><span>📁 SVG</span><span>📁 JPEG</span><span>📁 PNG</span></div>
+              <div class="window-foot"><span>Um SVG. Múltiplas possibilidades.</span><span class="success">✓ Exportação
+                  ilustrada</span></div>
+            </div>
+          </div>
+          <p class="caption">Representação ilustrativa do processo de exportação.</p>
+        </div>
+      </div>
+    </section>
+    <div class="strip">
+      <div class="container strip-content"><span>Exportação automatizada</span><span>Pastas organizadas
+          automaticamente</span><span>SVG, JPEG e PNG</span><span>Acesso vitalício</span></div>
+    </div>
+    <section class="section" id="produto">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">O problema que ninguém vê</div>
+          <h2>Criar uma marca é arte.<br><span>Exportar tudo não precisa ser.</span></h2>
+          <p class="lead">Você já dedicou horas criando a estratégia, o conceito e a identidade de uma marca. Então por
+            que gastar outras horas alterando cores, exportando arquivos e organizando pastas manualmente?</p>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-box">
+            <div class="label">Do jeito manual</div>
+            <ul class="compare-list">
+              <li><i>×</i> Alterar as cores individualmente</li>
+              <li><i>×</i> Exportar cada variação em SVG, JPEG e PNG</li>
+              <li><i>×</i> Criar e organizar pastas arquivo por arquivo</li>
+              <li><i>×</i> Gastar horas em trabalho manual e operacional</li>
+            </ul>
+          </article>
+          <article class="solution-box">
+            <div class="label">Com o BrandExport</div>
+            <ul class="compare-list">
+              <li><i>✓</i> Partir de um único arquivo SVG</li>
+              <li><i>✓</i> Gerar todas as cores e variações da sua paleta</li>
+              <li><i>✓</i> Exportar automaticamente em SVG, JPEG e PNG</li>
+              <li><i>✓</i> Receber tudo organizado em pastas por formato</li>
+            </ul>
+          </article>
+        </div>
+        <div class="section-action"><a class="btn" href="#oferta">Quero simplificar minhas entregas</a></div>
+      </div>
+    </section>
+    <section class="section alt" id="como-funciona">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow">Simples por design</div>
+          <h2>De um SVG a uma entrega.<br><span>Em poucos cliques.</span></h2>
+          <p class="lead">Um fluxo pensado para eliminar etapas repetitivas da sua rotina de criação.</p>
+        </div>
+        <div class="steps">
+          <article class="card">
+            <div class="step-art">
+              <div class="file">✳<small>logo.svg</small></div>
+            </div>
+            <h3>Envie seu SVG</h3>
+            <p>Use o arquivo vetorial da sua logo, monograma ou elemento de identidade visual como ponto de partida.</p>
+          </article>
+          <article class="card">
+            <div class="step-art">
+              <div class="step-palette"><b style="background:#a781ff"></b><b style="background:#d5ff78"></b><b
+                  style="background:#eee8ff"></b><b style="background:#332342"></b></div>
+            </div>
+            <h3>Defina sua paleta</h3>
+            <p>Defina as cores da sua identidade visual. O BrandExport gera todas as variações em SVG, JPEG e PNG.</p>
+          </article>
+          <article class="card">
+            <div class="step-art">
+              <div class="mini-files"><b>SVG</b><b>JPEG</b><b>PNG</b></div>
+            </div>
+            <h3>Gere seus arquivos</h3>
+            <p>Receba os arquivos em todas as cores e variações, separados automaticamente em pastas de SVG, JPEG e PNG.
+            </p>
+          </article>
+        </div>
+        <div class="section-action"><a class="btn" href="#oferta">Quero automatizar minhas exportações</a></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container benefit-grid">
+        <div>
+          <div class="eyebrow">Seu tempo vale mais</div>
+          <h2>Transforme tempo operacional em <span>tempo criativo.</span></h2>
+          <p class="lead">Sua criatividade é o que torna cada marca única. O BrandExport otimiza horas de trabalho
+            operacional para que você dedique mais tempo à estratégia, ao conceito e à criação, sem perder o cuidado com
+            a entrega.</p>
+          <div class="benefits">
+            <div class="benefit">
+              <div class="icon">✳</div>
+              <div><b>Economize horas de trabalho manual</b>
+                <p>Automatize as exportações que antes exigiam horas de cliques repetidos.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="icon">◈</div>
+              <div><b>Arquivos prontos e organizados</b>
+                <p>Receba cada formato em sua própria pasta, sem precisar separar tudo manualmente.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="icon">✦</div>
+              <div><b>Mais tempo para criar marcas</b>
+                <p>Concentre sua energia no que realmente agrega valor: criatividade, estratégia e design.</p>
+              </div>
+            </div>
+          </div><a class="btn" href="#oferta">Garantir meu acesso vitalício</a>
+        </div>
+        <div class="big-visual">
+          <div class="visual-copy"><strong>+ tempo.</strong><span>Menos operacional. Mais criatividade.</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section offer" id="oferta">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow">Oferta especial de lançamento</div>
+          <h2>Uma vez só.<br><span>Para todos os seus projetos.</span></h2>
+          <p class="lead">Invista uma única vez em uma ferramenta que simplifica uma etapa essencial da identidade
+            visual.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-pill">Preço promocional</div>
+          <div class="old">De R$ 79,00</div>
+          <div class="price"><sup>R$</sup> 19,90</div>
+          <div class="payment">Pagamento único · Acesso vitalício</div>
+          <ul class="inclusions">
+            <li>Acesso ao sistema online BrandExport</li>
+            <li>Exportação automatizada a partir de um SVG</li>
+            <li>SVG, JPEG e PNG em todas as cores e variações</li>
+            <li>Pastas organizadas automaticamente por formato</li>
+            <li>Mais horas livres para criar</li>
+            <li>Sem mensalidade</li>
+          </ul><button class="btn" id="checkout" type="button">Quero garantir o BrandExport</button>
+          <div class="micro">Compra pela Kiwify · Sem cobrança recorrente</div>
+          <div class="checkout-note" id="checkout-note" role="status">O checkout ainda está sendo configurado. O link da
+            Kiwify será inserido aqui antes da publicação.</div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="duvidas">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow">Perguntas frequentes</div>
+          <h2>Ainda tem <span>dúvidas?</span></h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>O que é o BrandExport?</summary>
+            <p>É um sistema online que automatiza a exportação de arquivos de identidade visual a partir de um único
+              SVG, gerando todas as cores e variações em SVG, JPEG e PNG, com os arquivos já organizados em pastas por
+              formato.</p>
+          </details>
+          <details>
+            <summary>Quais formatos recebo?</summary>
+            <p>SVG, JPEG e PNG, em todas as cores e variações da paleta. Os arquivos são separados automaticamente em
+              pastas por formato, poupando também o tempo de organização.</p>
+          </details>
+          <details>
+            <summary>Para quem é indicado?</summary>
+            <p>Principalmente para designers que desenvolvem identidades visuais e precisam preparar diferentes versões
+              de logos, monogramas e elementos de marca.</p>
+          </details>
+          <details>
+            <summary>Preciso pagar mensalmente?</summary>
+            <p>Não. A oferta custa R$ 19,90 em pagamento único e inclui acesso vitalício ao BrandExport.</p>
+          </details>
+          <details>
+            <summary>Preciso instalar algum programa?</summary>
+            <p>Não. O BrandExport é um sistema online, que você poderá acessar pelo navegador.</p>
+          </details>
+          <details>
+            <summary>Como faço para comprar?</summary>
+            <p>Clique em um dos botões de compra. Você será direcionado ao checkout da Kiwify assim que o link estiver
+              disponível.</p>
+          </details>
+        </div>
+        <div class="section-action"><a class="btn" href="#oferta">Quero começar a economizar tempo</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container"><a class="logo" href="#inicio"><span
+          class="logo-icon">✳</span>brand<em>Export.</em></a><span>Mais tempo para o que realmente importa:
+        criar.</span></div>
+  </footer>
+  <div class="mobile-cta"><span><b>R$ 19,90</b> · Vitalício</span><a href="#oferta" class="btn">Garantir acesso</a>
+  </div>
+  <script>
+    // Substitua o valor vazio pelo link do checkout da Kiwify quando estiver disponível.
+    const CHECKOUT_URL = '';
+    document.getElementById('checkout').addEventListener('click', () => {
+      if (CHECKOUT_URL) { window.location.href = CHECKOUT_URL; return; }
+      document.getElementById('checkout-note').classList.add('show');
+    });
+  </script>
+</body>
+
+</html>
